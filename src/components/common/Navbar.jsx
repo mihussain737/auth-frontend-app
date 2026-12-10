@@ -8,7 +8,7 @@ import {
   Settings,
   UserPlus,
 } from "lucide-react";
-import {NavLink} from "react-router-dom"
+import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   const token = localStorage.getItem("token");
@@ -54,15 +54,30 @@ const Navbar = () => {
   ];
 
   const navItems = token ? privateNavItems : publicNavItems;
+
+  // const navItems=publicNavItems;
+
   return (
     <nav className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
-        <div>
-            <div>
-                <NavLink>
-                    
-                </NavLink>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="h-16 flex items-center justify-between">
+          {/* Navigations */}
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `flex items-center gap-1.5 px-3 py-2 rounded-lg text-md font-medium transition ${isActive ? "bg-blue-50 text-blue-600" : "text-gray-600 hover:bg-gray-100 hover:text-blue-600"}`
+                }
+              >
+                <span>{item.name}</span>
+              </NavLink>
+            );
+          })}
         </div>
+      </div>
     </nav>
   );
 };
