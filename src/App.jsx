@@ -14,6 +14,7 @@ const App = () => {
         <Routes>
           <Route element={<PublicRoutes />}>
             <Route path="/login" element={<Login />} />
+            <Route path="*" element={<Login />} ></Route>
           </Route>
 
           <Route element={<ProtectedRoutes />}>

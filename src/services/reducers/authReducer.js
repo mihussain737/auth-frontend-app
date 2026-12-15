@@ -26,6 +26,20 @@ export const AuthReducer = (state = initialState, action) => {
         error: action.payload.message,
         user: null,
       };
+    case "LOGOUT_SUCCESS":
+      return {
+        ...state,
+        loading: false,
+        error: null,
+        user: null,
+      };
+    case "LOGOUT_FAILURE":
+      return {
+        ...state,
+        loading: false,
+        error: null,
+        user: null,
+      };
     default:
       return state;
   }

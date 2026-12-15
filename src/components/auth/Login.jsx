@@ -20,17 +20,12 @@ const Login = () => {
     if(response.success){
       //
       const user=response.payload;
-      console.log("******************")
-      console.log(user)
-
       localStorage.setItem("token",user.jwtToken)
       localStorage.setItem("username",user.username)
       localStorage.setItem("email",user.email)
       localStorage.setItem("role",user.role)
 
-      setTimeout(()=>{
         navigate("/dashboard")
-      },1000)
     }
   }
   return (
