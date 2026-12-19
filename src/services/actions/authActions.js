@@ -37,3 +37,15 @@ export const logoutUser = (token) => async (dispatch) => {
     dispatch({ type: "LOGOUT_FAILURE", payload: error.response.data });
   }
 };
+
+export const registerUser=(data)=>async(dispatch)=>{
+  try {
+    const response=await authApi.post("/register",data);
+    dispatch({type:"SIGNUP_SUCCESS",payload:response.data});
+    return{
+      success:true
+    }
+  } catch (error) {
+    dispatch({ type: "SIGNUP_FAILURE", payload: error.response.data });
+  }
+}

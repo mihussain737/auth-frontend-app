@@ -8,6 +8,7 @@ import Dashboard from "./components/Pages/Dashboard";
 import { Toaster } from "react-hot-toast";
 import MyTracker from "./components/Pages/Tracker/MyTracker";
 import Football from "./components/Pages/Football/Football";
+import Signup from "./components/auth/Signup";
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
           <Route path="/football" element={<Football />} />
           <Route element={<PublicRoutes />}>
             <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} ></Route>
             <Route path="*" element={<Login />} ></Route>
              
           </Route>
