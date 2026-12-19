@@ -7,6 +7,7 @@ import ProtectedRoutes from "./routes/ProtectedRoutes";
 import Dashboard from "./components/Pages/Dashboard";
 import { Toaster } from "react-hot-toast";
 import MyTracker from "./components/Pages/Tracker/MyTracker";
+import Football from "./components/Pages/Football/Football";
 
 const App = () => {
   return (
@@ -20,14 +21,17 @@ const App = () => {
       />
         <Navbar />
         <Routes>
+          <Route path="/football" element={<Football />} />
           <Route element={<PublicRoutes />}>
             <Route path="/login" element={<Login />} />
             <Route path="*" element={<Login />} ></Route>
+             
           </Route>
 
           <Route element={<ProtectedRoutes />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/myTracker" element={<MyTracker />} />
+            {/* <Route path="/football" element={<Football />} /> */}
           </Route>
         </Routes>
       </BrowserRouter>

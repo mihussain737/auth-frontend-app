@@ -9,6 +9,7 @@ import {
   Person,
   Settings,
   UserPlus,
+  Football
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {useDispatch} from 'react-redux'
@@ -44,6 +45,11 @@ const Navbar = () => {
       path: "/signup",
       icon: UserPlus,
     },
+     {
+      name: "Football",
+      path: "/football",
+      icon: Football,
+    },
   ];
 
   const privateNavItems = [
@@ -62,6 +68,12 @@ const Navbar = () => {
       path: "/reports",
       icon: Person,
     },
+     {
+      name: "Football",
+      path: "/football",
+      icon: Football,
+    },
+   
   ];
 
   const navItems = token ? privateNavItems : publicNavItems;
