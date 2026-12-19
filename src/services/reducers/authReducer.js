@@ -40,6 +40,27 @@ export const AuthReducer = (state = initialState, action) => {
         error: null,
         user: null,
       };
+    case "SIGNUP_REQUEST":
+      return {
+        ...state,
+        loading: true,
+        error: null,
+        user: null,
+      };
+    case "SIGNUP_SUCCESS":
+      return {
+        ...state,
+        loading: false,
+        error: null,
+        user: action.payload,
+      };
+    case "SIGNUP_FAILURE":
+      return {
+        ...state,
+        loading: false,
+        error: action.payload.message,
+        user: null,
+      };
     default:
       return state;
   }
