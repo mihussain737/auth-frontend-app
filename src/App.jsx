@@ -5,11 +5,18 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import PublicRoutes from "./routes/PublicRoutes";
 import ProtectedRoutes from "./routes/ProtectedRoutes";
 import Dashboard from "./components/Pages/Dashboard";
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
   return (
     <div>
       <BrowserRouter>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 3000,
+        }}
+      />
         <Navbar />
         <Routes>
           <Route element={<PublicRoutes />}>

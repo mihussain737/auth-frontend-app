@@ -5,6 +5,7 @@ export const loginUser = (loginData) => async (dispatch) => {
   dispatch({ type: "LOGIN_REQUEST" });
   try {
     const loginResponse = await authApi.post("/login", loginData);
+    console.log(loginResponse)
     dispatch({ type: "LOGIN_SUCCESS", payload: loginResponse.data });
     console.log(loginResponse);
     return {
@@ -13,19 +14,22 @@ export const loginUser = (loginData) => async (dispatch) => {
     };
   } catch (error) {
     dispatch({ type: "LOGIN_FAILURE", payload: error.response.data });
+    return{
+      success:false,
+      payload:error.response.data
+    }    
   }
 };
 
 export const logoutUser = (token) => async (dispatch) => {
   try {
-    debugger;
     const logoutResponse = await authApi.post("/logout", token);
     // const logoutResponse = await authApi.post("/logout", null, {
     //   headers: {
     //     Authorization: `Bearer ${token}`,
     //   },
     // });
-    dispatch({ type: "LOGOUT_SUCCESS", payload: logoutResponse });
+    dispatch({ type: "LOGOUT_SUCCESS", payload: logoutResponse.data });
     return {
       success: true,
     };

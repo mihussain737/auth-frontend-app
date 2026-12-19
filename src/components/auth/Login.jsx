@@ -4,6 +4,7 @@ import { loginUser } from "../../services/actions/authActions";
 import { authApi } from "../../services/api";
 import {useDispatch, useSelector} from 'react-redux'
 import { useNavigate } from "react-router-dom";
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -18,14 +19,16 @@ const Login = () => {
   const loginClick=async(data)=>{
     const response=await dispatch(loginUser(data));
     if(response.success){
-      //
+      toast("Login Success")
       const user=response.payload;
       localStorage.setItem("token",user.jwtToken)
       localStorage.setItem("username",user.username)
       localStorage.setItem("email",user.email)
       localStorage.setItem("role",user.role)
-
         navigate("/dashboard")
+    }else{
+      // toast(error)
+      toast.error(response.payload?.message || "Login failed");
     }
   }
   return (
@@ -36,6 +39,8 @@ const Login = () => {
           <h2 className="text-2xl font-semibold text-gray-800 mt-2">
             Login Account
           </h2>
+        </div>
+        <div>
         </div>
         <form className="space-x-1.5" onSubmit={handleSubmit(loginClick)}>
           <div>
@@ -87,11 +92,21 @@ const Login = () => {
               </p>
             )}
           </div>
-          <button
+          {/* <button
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-700 shadow-md text-white font-semibold py-3 rounded-lg transition duration-200"
           >
             Login
+          </button> */}
+            <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-blue-600 hover:bg-blue-700
+                            disabled:opacity-50 disabled:cursor-not-allowed
+                            shadow-md text-white font-semibold py-3
+                            rounded-lg transition duration-200"
+                >
+                  {loading ? "Logging in..." : "Login"}
           </button>
         </form>
       </div>
