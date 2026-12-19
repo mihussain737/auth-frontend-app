@@ -104,7 +104,7 @@ const Login = () => {
                   className="w-full bg-blue-600 hover:bg-blue-700
                             disabled:opacity-50 disabled:cursor-not-allowed
                             shadow-md text-white font-semibold py-3
-                            rounded-lg transition duration-200"
+                            rounded-lg transition duration-200 mt-2"
                 >
                   {loading ? "Logging in..." : "Login"}
           </button>
