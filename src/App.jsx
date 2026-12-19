@@ -6,6 +6,7 @@ import PublicRoutes from "./routes/PublicRoutes";
 import ProtectedRoutes from "./routes/ProtectedRoutes";
 import Dashboard from "./components/Pages/Dashboard";
 import { Toaster } from "react-hot-toast";
+import MyTracker from "./components/Pages/Tracker/MyTracker";
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
 
           <Route element={<ProtectedRoutes />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/myTracker" element={<MyTracker />} />
           </Route>
         </Routes>
       </BrowserRouter>
