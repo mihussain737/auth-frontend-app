@@ -5,6 +5,7 @@ import {
   Info,
   LogIn,
   LogOut,
+  MailX,
   Person,
   Settings,
   UserPlus,
@@ -47,13 +48,18 @@ const Navbar = () => {
 
   const privateNavItems = [
     {
-      name: "students",
-      path: "/students",
+      name: "MyTracker",
+      path: "/myTracker",
       icon: Cable,
     },
     {
-      name: "teachers",
-      path: "/teachers",
+      name: "AboutApp",
+      path: "/aboutApp",
+      icon: MailX,
+    },
+    {
+      name: "Reports",
+      path: "/reports",
       icon: Person,
     },
   ];
@@ -85,10 +91,10 @@ const Navbar = () => {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-1.5 px-3 py-2 rounded-lg text-md font-medium transition ${isActive ? "bg-blue-50 text-blue-600" : "text-gray-600 hover:bg-gray-100 hover:text-blue-600"}`
+                  `flex items-center gap-1.5 px-3 py-2 rounded-lg text-md font-medium  transition ${isActive ? "bg-blue-50 text-blue-600" : "text-gray-600 hover:bg-gray-100 hover:text-blue-600"}`
                 }
               >
-                <span>{item.name}</span>
+                <div className=""><Icon className="text-blue-600 size-4"/><span>{item.name}</span></div>
               </NavLink>
             );
           })}
