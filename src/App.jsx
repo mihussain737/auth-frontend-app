@@ -14,13 +14,14 @@ const App = () => {
   return (
     <div>
       <BrowserRouter>
-      <Toaster
-        position="top-center"
-        toastOptions={{
-          duration: 3000,
-        }}
-      />
+     
         <Navbar />
+         <Toaster
+          position="top-center"
+          toastOptions={{
+            duration: 2000,
+          }}
+        />
         <Routes>
           <Route path="/football" element={<Football />} />
           <Route element={<PublicRoutes />}>
