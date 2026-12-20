@@ -15,6 +15,8 @@ const Signup = () => {
         if(response){
              toast("Register Success");
              navigate("/login")
+        }else{
+            toast.error(error)
         }
     }
   return (
@@ -35,7 +37,7 @@ const Signup = () => {
                             message:"Username must be at least 4 Characters"
                         },
                      })}
-                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition 
+                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition border mx-1
                         ${errors.username?"border-red-500 focus:ring-red-300":"border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"}`}
                      />
                      {
@@ -55,7 +57,7 @@ const Signup = () => {
                             message:"Username must be at least 4 Characters"
                         },
                      })}
-                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition 
+                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition border mx-1
                         ${errors.username?"border-red-500 focus:ring-red-300":"border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"}`}
                      />
                      {
@@ -75,7 +77,7 @@ const Signup = () => {
                             message:"Username must be at least 4 Characters"
                         },
                      })}
-                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition 
+                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition border mx-1
                         ${errors.username?"border-red-500 focus:ring-red-300":"border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"}`}
                      />
                      {
@@ -95,7 +97,7 @@ const Signup = () => {
                             message:"Username must be at least 4 Characters"
                         },
                      })}
-                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition 
+                     className={`w-full px-4 py-2.5 rounded-lg outline-none transition border mx-1
                         ${errors.username?"border-red-500 focus:ring-red-300":"border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"}`}
                      />
                      {
